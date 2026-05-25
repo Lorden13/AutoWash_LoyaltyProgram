@@ -1,0 +1,32 @@
+/* profile.css - Styling for the Profile page */
+/* Sticky left sidebar */
+.profile-sidebar {
+    position: sticky;
+    top: 80px; /* Height of the navbar */
+    height: fit-content;
+}
+
+/* Right content area scrollable when needed */
+.profile-content {
+    overflow-y: auto;
+}
+
+/* Card and element tweaks */
+.profile-sidebar .app-card {
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.05);
+    padding: 1.5rem;
+}
+
+.profile-content .app-card {
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.05);
+    padding: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .profile-sidebar {
+        position: static;
+        top: auto;
+    }
+}

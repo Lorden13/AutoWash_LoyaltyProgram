@@ -1,0 +1,145 @@
+@{
+    ViewData["Title"] = "Trang chủ - Hệ thống rửa xe thông minh";
+}
+
+<!-- Large Hero Banner Section -->
+<section class="hero-section d-flex align-items-center min-vh-90">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <!-- Left Headline Area -->
+            <div class="col-lg-6 animate-up">
+                <div class="hero-badge mb-3">
+                    <i class="fas fa-sparkles me-1.5 text-warning"></i>SMART CAR WASH SYSTEM
+                </div>
+                <h1 class="hero-title fw-extrabold mb-3">
+                    Rửa Xe Thông Minh<br />
+                    Đồng Hành Cùng <span class="text-primary-blue">Xế Cưng</span>
+                </h1>
+                <p class="lead text-secondary mb-4" style="font-size: 1.08rem; max-width: 500px;">
+                    Trải nghiệm công nghệ nhận diện biển số LPR tự động, đặt hẹn siêu tốc trong 30 giây và tích lũy ưu đãi hạng Smember VIP đẳng cấp.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Home" asp-action="Service" class="btn btn-primary btn-lg px-4 py-3 rounded-pill fw-bold">
+                        KHÁM PHÁ DỊCH VỤ <i class="fas fa-arrow-right ms-2 small"></i>
+                    </a>
+                    <a asp-controller="Home" asp-action="MyBooking" class="btn btn-outline-primary btn-lg px-4 py-3 rounded-pill fw-bold">
+                        ĐẶT LỊCH NGAY <i class="far fa-calendar-plus ms-2 small"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right Illustration Area -->
+            <div class="col-lg-6 position-relative text-center animate-up" style="animation-delay: 0.15s;">
+                <div class="position-relative d-inline-block">
+                    <!-- Glassmorphism backdrop circle -->
+                    <div class="position-absolute bg-primary-blue bg-opacity-10 rounded-circle top-50 start-50 translate-middle" style="width: 110%; height: 110%; filter: blur(50px); z-index: 1;"></div>
+                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=800" alt="Car Wash Illustration" class="img-fluid rounded-4 shadow-lg position-relative border" style="z-index: 5; border-color: rgba(13, 110, 253, 0.1) !important; max-width: 90%;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Information / Core Features Grid Section -->
+<section class="py-5 bg-white border-top border-bottom border-light">
+    <div class="container py-4">
+        <div class="row align-items-center mb-5">
+            <div class="col-md-8 mx-auto text-center">
+                <small class="text-primary-blue fw-bold text-uppercase" style="letter-spacing: 1.5px;">GIÁ TRỊ VƯỢT TRỘI</small>
+                <h2 class="fw-extrabold mt-2 fs-2">Công Nghệ Rửa Xe Tiên Tiến Nhất</h2>
+                <p class="text-muted small" style="max-width: 500px; margin: 10px auto 0 auto;">AutoWash Pro định nghĩa lại hoàn toàn trải nghiệm chăm sóc xe bằng các phân hệ công nghệ hiện đại và thông minh.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1: LPR Scan -->
+            <div class="col-md-4">
+                <div class="app-card p-4 h-100 border-0 shadow-sm text-center d-flex flex-column align-items-center">
+                    <div class="p-3 bg-primary-light rounded-circle mb-3.5 text-primary-blue" style="width: 60px; height: 60px;">
+                        <i class="fas fa-camera fa-lg"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Nhận Diện LPR</h5>
+                    <p class="text-muted small mb-0 px-2">
+                        Camera AI tự động quét và phân tích biển số xe khi đến tiệm, tự kích hoạt dịch vụ đã đặt trước mà không cần vé giấy.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 2: Smart Queue -->
+            <div class="col-md-4">
+                <div class="app-card p-4 h-100 border-0 shadow-sm text-center d-flex flex-column align-items-center">
+                    <div class="p-3 bg-primary-light rounded-circle mb-3.5 text-primary-blue" style="width: 60px; height: 60px;">
+                        <i class="fas fa-list-ol fa-lg"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Hàng Đợi Thông Minh</h5>
+                    <p class="text-muted small mb-0 px-2">
+                        Sắp xếp hàng đợi thông minh ưu tiên tự động theo cấp bậc thẻ thành viên (Platinum, Gold, Silver), giảm thiểu thời gian chờ.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 3: VIP Loyalty -->
+            <div class="col-md-4">
+                <div class="app-card p-4 h-100 border-0 shadow-sm text-center d-flex flex-column align-items-center">
+                    <div class="p-3 bg-primary-light rounded-circle mb-3.5 text-primary-blue" style="width: 60px; height: 60px;">
+                        <i class="fas fa-crown fa-lg"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Tích Điểm Thăng Hạng</h5>
+                    <p class="text-muted small mb-0 px-2">
+                        Tự động tích lũy điểm thưởng Smember trên từng giao dịch thanh toán để quy đổi voucher quà tặng độc quyền của chúng tôi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section describing the business -->
+<section id="about" class="py-5" style="background-color: #f8fafc;">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <!-- Left Image banner -->
+            <div class="col-lg-6 text-center">
+                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=800" alt="About AutoWash Pro" class="img-fluid rounded-4 shadow-lg border" style="max-width: 90%; border-color: rgba(13, 110, 253, 0.1) !important;" />
+            </div>
+
+            <!-- Right Detail content -->
+            <div class="col-lg-6">
+                <small class="text-primary-blue fw-bold text-uppercase" style="letter-spacing: 1.5px;">GIỚI THIỆU DOANH NGHIỆP</small>
+                <h2 class="fw-extrabold mt-2 mb-4 text-navy">AutoWash Pro - Nâng Tầm Trải Nghiệm Chăm Sóc Xe Hơi</h2>
+                <p class="text-muted mb-4 small" style="line-height: 1.7;">
+                    Được thành lập từ năm 2024 tại Khu Công nghệ cao Hòa Lạc, AutoWash Pro là đơn vị tiên phong áp dụng công nghệ số hóa toàn diện vào lĩnh vực rửa xe và chăm sóc phương tiện giao thông đường bộ. 
+                </p>
+                <p class="text-muted mb-4 small" style="line-height: 1.7;">
+                    Chúng tôi mang sứ mệnh mang lại sự an tâm tối đa và sự chuyên nghiệp tuyệt đối cho quý khách hàng. Bằng việc kết hợp nước rửa xe bọt tuyết chuyên sâu của các thương hiệu hàng đầu thế giới với hệ thống hàng đợi tự động AI, xế cưng của bạn sẽ luôn được chăm sóc trong điều kiện tối ưu nhất.
+                </p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="fas fa-check-circle text-success fs-5"></i>
+                            <span class="fw-bold text-navy small">Công nghệ bọt khí hydro</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="fas fa-check-circle text-success fs-5"></i>
+                            <span class="fw-bold text-navy small">Thiết bị nhập khẩu 100%</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="fas fa-check-circle text-success fs-5"></i>
+                            <span class="fw-bold text-navy small">Đội ngũ kỹ thuật lành nghề</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="d-flex align-items-center gap-2.5">
+                            <i class="fas fa-check-circle text-success fs-5"></i>
+                            <span class="fw-bold text-navy small">Thanh toán không tiền mặt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

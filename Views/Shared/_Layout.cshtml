@@ -1,0 +1,231 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AutoWash Pro</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    <!-- FontAwesome Free 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom site styling -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @* Dynamic authentication state checks *@
+    @{
+        var isLoggedIn = Context.Session.GetString("IsLoggedIn") == "true";
+        var displayName = Context.Session.GetString("UserDisplayName") ?? "Khách Hàng";
+        var points = Context.Session.GetString("UserPoints") ?? "0";
+        var tier = Context.Session.GetString("UserTier") ?? "Standard Member";
+    }
+
+    <!-- Premium Sticky Navigation Header -->
+    <header>
+        <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top transition-all py-3">
+            <div class="container">
+                <!-- Brand Brand Logo -->
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <div class="brand-icon-box me-2.5 d-flex align-items-center justify-content-center">
+                        <i class="fas fa-hands-wash text-navy"></i>
+                    </div>
+                    <span class="fw-extrabold text-navy transition-all brand-logo-text">AutoWash <span class="text-primary-blue">Pro</span></span>
+                </a>
+                
+                <!-- Toggle Menu for Mobile -->
+                <button class="navbar-toggler border-0 shadow-none text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+                
+                <!-- Collapsible Navigation Menu -->
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold px-3 py-2 text-navy hover-blue active" asp-controller="Home" asp-action="Index"><i class="fas fa-home me-1"></i>Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold px-3 py-2 text-navy hover-blue" asp-controller="Home" asp-action="Service"><i class="fas fa-shower me-1"></i>Service</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold px-3 py-2 text-navy hover-blue" asp-controller="Home" asp-action="MyBooking"><i class="fas fa-calendar-alt me-1"></i>My Booking</a>
+                        </li>
+                        
+                        <!-- Account Navigation Button or Member Dropdown -->
+                        @if (!isLoggedIn)
+                        {
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn btn-primary px-4 py-2 text-white fw-bold rounded-pill shadow-sm" asp-controller="Home" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item dropdown ms-lg-2">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 border bg-white rounded-pill px-3.5 py-1.5 shadow-sm text-navy" href="#" id="memberDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100" alt="Avatar" class="rounded-circle border" style="width: 28px; height: 28px; object-fit: cover; border-color: var(--primary-blue) !important;" />
+                                    <div class="text-start">
+                                        <span class="fw-bold d-block text-navy" style="font-size: 0.78rem; line-height: 1.2;">@displayName</span>
+                                        <span class="text-primary-blue fw-medium" style="font-size: 0.65rem;">@points PTS • @tier.Replace(" Member", "")</span>
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2 py-2 p-2 rounded-4" aria-labelledby="memberDropdown" style="width: 220px;">
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 fw-medium rounded-3" asp-controller="Home" asp-action="Profile">
+                                            <i class="fas fa-user-circle me-2.5 text-primary-blue"></i>My Profile
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 fw-medium rounded-3" href="@Url.Action("Profile", "Home")#my-car">
+                                            <i class="fas fa-car me-2.5 text-primary-blue"></i>My Car
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 fw-medium rounded-3" href="javascript:void(0);" onclick="alert('Đang kết nối với tổng đài hỗ trợ AutoWash Pro: 1900 1234')">
+                                            <i class="fas fa-question-circle me-2.5 text-primary-blue"></i>Help Center
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 fw-medium rounded-3" href="@Url.Action("Profile", "Home")#settings">
+                                            <i class="fas fa-cog me-2.5 text-primary-blue"></i>Setting
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider my-2 opacity-5" /></li>
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 fw-bold text-danger rounded-3" asp-controller="Home" asp-action="Logout">
+                                            <i class="fas fa-sign-out-alt me-2.5 text-danger"></i>Đăng xuất
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Success & Error Toast notifications -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 5000;">
+            <div class="toast show bg-success text-white border-0 shadow-lg rounded-4 p-2 animate-up" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+                <div class="d-flex align-items-center">
+                    <div class="p-2.5 bg-white bg-opacity-20 rounded-circle me-3 ms-2 text-white">
+                        <i class="fas fa-check-circle fa-lg"></i>
+                    </div>
+                    <div class="toast-body fw-medium pe-4">
+                        @TempData["SuccessMessage"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white ms-auto me-2" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 5000;">
+            <div class="toast show bg-danger text-white border-0 shadow-lg rounded-4 p-2 animate-up" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+                <div class="d-flex align-items-center">
+                    <div class="p-2.5 bg-white bg-opacity-20 rounded-circle me-3 ms-2 text-white">
+                        <i class="fas fa-exclamation-circle fa-lg"></i>
+                    </div>
+                    <div class="toast-body fw-medium pe-4">
+                        @TempData["ErrorMessage"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white ms-auto me-2" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Content main body area -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Premium Clean Blue Business Footer -->
+    <footer class="bg-navy-footer text-white py-5 mt-0 border-top border-light border-opacity-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <!-- Branding column -->
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="fw-bold mb-3 d-flex align-items-center text-white">
+                        <div class="p-2 bg-primary-blue rounded-3 me-2.5 d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                            <i class="fas fa-hands-wash text-navy fa-sm"></i>
+                        </div>
+                        AutoWash <span class="text-primary-blue">Pro</span>
+                    </h5>
+                    <p class="text-secondary-footer small mb-4" style="line-height: 1.7; max-width: 320px;">
+                        Hệ thống quản lý dịch vụ rửa xe thông minh số 1 Việt Nam, tích hợp tự động nhận diện LPR và phân cấp thẻ thành viên VIP Smember.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://facebook.com" class="social-icon-circle bg-white bg-opacity-5 text-white" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" class="social-icon-circle bg-white bg-opacity-5 text-white" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" class="social-icon-circle bg-white bg-opacity-5 text-white" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com" class="social-icon-circle bg-white bg-opacity-5 text-white" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Useful Quick Links column -->
+                <div class="col-lg-2 col-md-6 col-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold text-white mb-3" style="letter-spacing: 0.5px;">DANH MỤC</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a class="text-secondary-footer text-decoration-none hover-white" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li><a class="text-secondary-footer text-decoration-none hover-white" asp-controller="Home" asp-action="Service">Gói dịch vụ</a></li>
+                        <li><a class="text-secondary-footer text-decoration-none hover-white" asp-controller="Home" asp-action="MyBooking">Lịch trình</a></li>
+                        <li><a class="text-secondary-footer text-decoration-none hover-white" asp-controller="Home" asp-action="Login">Đăng nhập</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer VIP Guide column -->
+                <div class="col-lg-2 col-md-6 col-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold text-white mb-3" style="letter-spacing: 0.5px;">ĐẶC QUYỀN</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-secondary-footer text-decoration-none hover-white">Thẻ Smember</a></li>
+                        <li><a href="#" class="text-secondary-footer text-decoration-none hover-white">Ưu đãi đổi quà</a></li>
+                        <li><a href="#" class="text-secondary-footer text-decoration-none hover-white">Hàng đợi VIP</a></li>
+                        <li><a href="#" class="text-secondary-footer text-decoration-none hover-white">Nhận dạng LPR</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact and information column -->
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <h6 class="fw-bold text-white mb-3" style="letter-spacing: 0.5px;">LIÊN HỆ</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-3 small text-secondary-footer">
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-blue mt-1"></i>
+                            <span>Khu Công nghệ cao Hoà Lạc, Thạch Thất, Hà Nội, Việt Nam</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-3">
+                            <i class="fas fa-phone-alt text-primary-blue"></i>
+                            <span>1900 1234 • 024 7300 5588</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-3">
+                            <i class="fas fa-envelope text-primary-blue"></i>
+                            <span>support@autowashpro.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-light opacity-5 my-4" />
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary-footer">
+                <div>&copy; 2026 - AutoWash Pro. Bảo lưu mọi quyền.</div>
+                <div>Phát triển bởi FPT University SWP391 Team.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery and Bootstrap bundle JS dependencies -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

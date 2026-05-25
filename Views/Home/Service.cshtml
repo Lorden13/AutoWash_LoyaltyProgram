@@ -1,0 +1,183 @@
+@using Microsoft.AspNetCore.Http
+@model List<AutoWashProMVC.Models.ServiceItem>
+@{
+    ViewData["Title"] = "Dịch vụ rửa xe chuyên sâu";
+    var isLoggedIn = Context.Session.GetString("IsLoggedIn") == "true";
+    var userPhone = Context.Session.GetString("UserPhone") ?? "";
+    var vehiclesJson = Context.Session.GetString("UserVehicles");
+    List<string> userVehicles = new List<string>();
+    if (!string.IsNullOrEmpty(vehiclesJson))
+    {
+        try
+        {
+            userVehicles = System.Text.Json.JsonSerializer.Deserialize<List<string>>(vehiclesJson) ?? new List<string>();
+        }
+        catch {}
+    }
+}
+
+<!-- Services Catalog Page Header -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container py-4 text-center animate-up">
+        <div class="hero-badge mb-3">SERVICES MENU</div>
+        <h1 class="fw-extrabold text-navy display-5 mb-2">Gói Dịch Vụ Rửa Xe Chuyên Sâu</h1>
+        <p class="text-secondary small mx-auto" style="max-width: 500px;">
+            Hãy chọn gói dịch vụ chăm sóc phù hợp tốt nhất cho xế cưng của bạn. Đặt hẹn trực tuyến chỉ mất 30 giây để nhận số thứ tự ưu tiên.
+        </p>
+    </div>
+</section>
+
+<!-- Cards Catalog Section -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4 animate-up">
+                    <div class="app-card h-100 overflow-hidden d-flex flex-column justify-content-between">
+                        <!-- Image & Badges -->
+                        <div>
+                            <div class="position-relative overflow-hidden" style="height: 220px;">
+                                <img src="@item.ImageUrl" class="w-100 h-100" style="object-fit: cover; transition: transform 0.5s ease;" alt="@item.Name" />
+                                <div class="position-absolute top-0 start-0 m-3">
+                                    <span class="badge bg-primary-blue text-white rounded-pill px-3 py-1.5 fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">
+                                        <i class="far fa-clock me-1"></i>@item.Duration
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Body details -->
+                            <div class="p-4 pb-0">
+                                <h5 class="fw-extrabold text-navy fs-5 mb-2">@item.Name</h5>
+                                <p class="text-muted small mb-0" style="line-height: 1.6; min-height: 72px;">@item.Description</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer actions -->
+                        <div class="p-4 pt-3 border-top border-light border-opacity-5">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <div>
+                                    <small class="text-muted d-block" style="font-size: 0.65rem; text-transform: uppercase;">CHI PHÍ</small>
+                                    <span class="text-primary-blue fw-extrabold fs-4" style="text-shadow: 0 0 10px rgba(13, 110, 253, 0.15);">@item.Price.ToString("N0")₫</span>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2.5 py-1.5 fw-bold" style="font-size: 0.68rem;">
+                                    Tích lũy +@(item.Price / 1000) PTS
+                                </span>
+                            </div>
+
+                            @if (isLoggedIn)
+                            {
+                                <button 
+                                    class="btn btn-primary w-100 py-2.5 rounded-pill fw-bold"
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#bookModal-@item.Id"
+                                >
+                                    ĐẶT LỊCH NGAY <i class="fas fa-calendar-plus ms-1.5"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <a 
+                                    asp-controller="Home" 
+                                    asp-action="Login" 
+                                    class="btn btn-outline-primary w-100 py-2.5 rounded-pill fw-bold"
+                                >
+                                    ĐĂNG NHẬP ĐỂ ĐẶT <i class="fas fa-sign-in-alt ms-1.5"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Modal for this target service -->
+                @if (isLoggedIn)
+                {
+                    <div class="modal fade" id="bookModal-@item.Id" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-0 overflow-hidden rounded-4 shadow-lg">
+                                <div class="modal-header bg-navy-footer text-white border-0 px-4 pt-4 pb-3">
+                                    <h6 class="modal-title fw-bold text-white fs-6 d-flex align-items-center">
+                                        <i class="far fa-calendar-plus text-primary-blue me-2.5 fs-5"></i>XÁC NHẬN ĐẶT DỊCH VỤ
+                                    </h6>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <form asp-controller="Home" asp-action="Book" method="post">
+                                    <input type="hidden" name="serviceId" value="@item.Id" />
+                                    
+                                    <div class="modal-body p-4">
+                                        <!-- Service summary box -->
+                                        <div class="app-card border-0 bg-light p-3.5 mb-4 rounded-3 d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <small class="text-muted d-block small mb-0.5">DỊCH VỤ CHỌN</small>
+                                                <strong class="text-navy">@item.Name</strong>
+                                            </div>
+                                            <div class="text-end">
+                                                <small class="text-muted d-block small mb-0.5">GIÁ</small>
+                                                <strong class="text-primary-blue">@item.Price.ToString("N0")₫</strong>
+                                            </div>
+                                        </div>
+
+                                        <!-- Select plate number -->
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-bold text-navy">BIỂN SỐ XE ĐĂNG KÝ</label>
+                                            <select class="form-select bg-light border-0 py-2.5 rounded-3" name="plateNumber" required>
+                                                @if (userVehicles.Count > 0)
+                                                {
+                                                    foreach (var veh in userVehicles)
+                                                    {
+                                                        var cleanPlate = veh.Split('(')[0].Trim();
+                                                        <option value="@cleanPlate">@veh</option>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <option value="51G - 123.45">51G - 123.45 (Honda Vision)</option>
+                                                    <option value="51A - 999.99">51A - 999.99 (SH Mode)</option>
+                                                }
+                                            </select>
+                                        </div>
+
+                                        <!-- Select vehicle type details -->
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-bold text-navy">LOẠI XE PHƯƠNG TIỆN</label>
+                                            <select class="form-select bg-light border-0 py-2.5 rounded-3" name="vehicleType">
+                                                <option value="Honda Vision">Honda Vision (Xe ga)</option>
+                                                <option value="SH Mode">SH Mode (Xe ga)</option>
+                                                <option value="Honda Wave">Honda Wave (Xe số)</option>
+                                                <option value="Exciter 150">Exciter 150 (Tay côn)</option>
+                                                <option value="Kawasaki Z1000">Kawasaki Z1000 (PKL)</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="row g-3 mb-1">
+                                            <!-- Select booking date -->
+                                            <div class="col-6">
+                                                <label class="form-label small fw-bold text-navy">NGÀY ĐẶT LỊCH</label>
+                                                <input type="date" class="form-control bg-light border-0 py-2 rounded-3 text-navy" name="bookingDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                                            </div>
+                                            <!-- Select time slot -->
+                                            <div class="col-6">
+                                                <label class="form-label small fw-bold text-navy">KHUNG GIỜ HẸN</label>
+                                                <select class="form-select bg-light border-0 py-2 rounded-3" name="timeSlot" required>
+                                                    <option value="08:00 AM">08:00 AM</option>
+                                                    <option value="09:00 AM">09:00 AM</option>
+                                                    <option value="10:00 AM">10:00 AM</option>
+                                                    <option value="02:00 PM">02:00 PM</option>
+                                                    <option value="03:00 PM">03:00 PM</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 pt-0">
+                                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold">XÁC NHẬN ĐẶT LỊCH</button>
+                                        <button type="button" class="btn btn-link text-muted w-100 mt-2 text-decoration-none small fw-bold" data-bs-dismiss="modal">HỦY BỎ</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>

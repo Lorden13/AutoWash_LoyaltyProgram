@@ -1,0 +1,66 @@
+@model AutoWashProMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập cổng thông tin khách hàng";
+}
+
+<section class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-4 col-lg-5 col-md-7">
+                <div class="app-card bg-white p-4 shadow-lg rounded-4">
+                    <div class="text-center mb-4">
+                        <div class="p-3 bg-primary-light rounded-circle mb-3 d-inline-flex align-items-center justify-content-center text-primary-blue" style="width: 58px; height: 58px;">
+                            <i class="fas fa-lock fa-lg"></i>
+                        </div>
+                        <h2 class="fw-bold text-navy mb-1">Đăng Nhập</h2>
+                        <p class="text-muted small mb-0">Quản lý dịch vụ rửa xe thông minh</p>
+                    </div>
+
+                    <form asp-controller="Home" asp-action="Login" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label fw-bold small text-navy">Email / Số điện thoại</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-0"><i class="fas fa-phone-alt text-muted"></i></span>
+                                <input asp-for="Phone" class="form-control rounded-3 py-2" placeholder="example@domain.com" required />
+                            </div>
+                            <span asp-validation-for="Phone" class="text-danger small fw-bold d-block mt-1"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold small text-navy">Mật Khẩu</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-0"><i class="fas fa-key text-muted"></i></span>
+                                <input asp-for="Password" type="password" class="form-control rounded-3 py-2" placeholder="******" required />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small fw-bold d-block mt-1"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" />
+                                <label class="form-check-label small" for="rememberMe">Ghi nhớ</label>
+                            </div>
+                            <a href="#" class="small text-primary-blue">Quên mật khẩu?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-bold btn-hover-effect">Đăng Nhập</button>
+
+                        <div class="text-center mt-3 small">
+                            Chưa có tài khoản? <a href="#" class="text-primary-blue">Đăng ký ngay</a>
+                        </div>
+
+                        <hr class="my-4" />
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-google"></i></button>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-facebook-f"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

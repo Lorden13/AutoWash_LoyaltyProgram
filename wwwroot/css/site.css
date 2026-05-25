@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-blue: #0d6efd;
+    --primary-light: #eef2ff;
+    --primary-glow: 0 8px 25px rgba(13, 110, 253, 0.25);
+    --navy-dark: #0b1121;
+    --navy-light: #1e293b;
+    --app-bg: #f8fafc;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    --transition-speed: 0.3s;
+}
+
+/* Base Body Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--app-bg);
+    color: var(--navy-light);
+    line-height: 1.6;
+    padding-top: 80px; /* offset navbar height */
+    overflow-x: hidden;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--navy-dark);
+}
+
+.text-navy {
+    color: var(--navy-dark) !important;
+}
+
+.text-primary-blue {
+    color: var(--primary-blue) !important;
+}
+
+.fw-extrabold {
+    font-weight: 800 !important;
+}
+
+/* Header & Navbar Custom Styles */
+#main-navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all var(--transition-speed) ease;
+    border-bottom: 1px solid rgba(13, 110, 253, 0.05);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.02);
+}
+
+/* Smooth Navbar scroll adjustment class */
+#main-navbar.scrolled {
+    background-color: #ffffff !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    box-shadow: 0 10px 35px rgba(11, 17, 33, 0.06) !important;
+    border-bottom: 1px solid rgba(13, 110, 253, 0.08) !important;
+}
+
+.brand-icon-box {
+    width: 38px;
+    height: 38px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    transition: all var(--transition-speed) ease;
+}
+
+.navbar-brand:hover .brand-icon-box {
+    transform: rotate(-10deg) scale(1.05);
+}
+
+.navbar-brand i {
+    font-size: 1.15rem;
+    color: var(--primary-blue);
+}
+
+.nav-link {
+    font-size: 0.92rem;
+    letter-spacing: 0.2px;
+    transition: all var(--transition-speed) ease;
+}
+
+.nav-link.hover-blue:hover {
+    color: var(--primary-blue) !important;
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    color: var(--primary-blue) !important;
+    position: relative;
+}
+
+/* Dropdown Menu styling */
+.dropdown-menu {
+    border: 1px solid rgba(13, 110, 253, 0.05);
+    box-shadow: 0 15px 40px rgba(11, 17, 33, 0.08);
+}
+
+.profile-dropdown-item, .dropdown-item {
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--primary-light) !important;
+    color: var(--primary-blue) !important;
+}
+
+/* Custom rounded premium cards */
+.app-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(13, 110, 253, 0.04);
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(11, 17, 33, 0.08);
+}
+
+/* Buttons style */
+.btn-primary {
+    background-color: var(--primary-blue) !important;
+    border-color: var(--primary-blue) !important;
+    box-shadow: var(--primary-glow);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(13, 110, 253, 0.35);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.btn-outline-primary {
+    border-color: var(--primary-blue) !important;
+    color: var(--primary-blue) !important;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-blue) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* --- Hero/Banner Styles --- */
+.hero-section {
+    background: linear-gradient(135deg, #f0f6ff 0%, #eef2ff 100%);
+    position: relative;
+    padding: 80px 0 100px 0;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13, 110, 253, 0.06) 0%, rgba(13, 110, 253, 0) 70%);
+    z-index: 1;
+}
+
+.hero-title {
+    font-size: 3.25rem;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+    color: var(--navy-dark);
+}
+
+.hero-badge {
+    background: var(--primary-light);
+    color: var(--primary-blue);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: inline-block;
+    border: 1px solid rgba(13, 110, 253, 0.1);
+}
+
+/* Footer structure overrides */
+.bg-navy-footer {
+    background-color: #060914 !important;
+}
+
+.text-secondary-footer {
+    color: #94a3b8 !important;
+}
+
+.hover-white:hover {
+    color: #ffffff !important;
+}
+
+.social-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.social-icon-circle:hover {
+    background-color: var(--primary-blue) !important;
+    transform: translateY(-2px);
+}
+
+/* Stepper UI */
+.pulse-dot-washing {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    animation: activeDotPulse 1.5s infinite;
+}
+
+@keyframes activeDotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Micro Animations */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-up {
+    animation: slideUp 0.5s ease forwards;
+}

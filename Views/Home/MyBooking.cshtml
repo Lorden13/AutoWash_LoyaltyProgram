@@ -1,0 +1,142 @@
+@model List<AutoWashProMVC.Models.BookingViewModel>
+@{
+    ViewData["Title"] = "Lịch trình đặt hẹn của tôi";
+}
+
+<!-- My Bookings Header -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container py-4 text-center animate-up">
+        <div class="hero-badge mb-3">MY RESERVATIONS</div>
+        <h1 class="fw-extrabold text-navy display-5 mb-2">Lịch Trình Đặt Hẹn Rửa Xe</h1>
+        <p class="text-secondary small mx-auto" style="max-width: 500px;">
+            Theo dõi tiến trình rửa xe, hàng đợi phân bổ và thời gian dự kiến hoàn thành xe của bạn theo thời gian thực.
+        </p>
+    </div>
+</section>
+
+<!-- Active queue stepper list -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="d-flex justify-content-between align-items-center mb-4 px-1 animate-up">
+                    <h5 class="fw-bold text-navy mb-0">DANH SÁCH LỊCH HẸN HOẠT ĐỘNG (@Model.Count)</h5>
+                    <a asp-controller="Home" asp-action="Service" class="btn btn-primary btn-sm px-3 rounded-pill fw-bold" style="font-size: 0.78rem;">
+                        <i class="fas fa-plus me-1"></i>ĐẶT THÊM LỊCH
+                    </a>
+                </div>
+
+                @if (Model.Count == 0)
+                {
+                    <!-- Empty State view -->
+                    <div class="app-card p-5 text-center border-0 shadow-sm animate-up">
+                        <div class="p-4 rounded-circle bg-light d-inline-flex mb-3 text-secondary">
+                            <i class="fas fa-calendar-times fa-3x"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Chưa có lịch hẹn nào được đăng ký!</h5>
+                        <p class="text-secondary small mb-4 mx-auto" style="max-width: 320px;">
+                            Hãy chọn một gói dịch vụ rửa xe bọt tuyết chuyên sâu để đưa xe vào hàng đợi thông minh.
+                        </p>
+                        <a asp-controller="Home" asp-action="Service" class="btn btn-primary px-4 py-2.5 rounded-pill fw-bold">
+                            XEM DANH MỤC DỊCH VỤ <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-4">
+                        @foreach (var booking in Model)
+                        {
+                            var isInProgress = booking.Status == "In Progress";
+                            var isCompleted = booking.Status == "Completed";
+                            
+                            <div class="app-card border-0 shadow-sm p-4 bg-white animate-up">
+                                <!-- Top heading details -->
+                                <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 pb-3 border-bottom border-light">
+                                    <div class="d-flex align-items-center">
+                                        <div class="p-3 bg-primary-light rounded-4 me-3 text-primary-blue">
+                                            <i class="fas fa-car fa-lg"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-extrabold text-navy fs-5" style="letter-spacing: 0.5px;">@booking.PlateNumber</div>
+                                            <small class="text-secondary fw-medium" style="font-size: 0.75rem;">
+                                                @booking.VehicleType • Ngày hẹn: @booking.BookingDate
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge @(isInProgress ? "bg-info text-info bg-opacity-10" : isCompleted ? "bg-success text-success bg-opacity-10" : "bg-warning text-warning bg-opacity-10") px-3 py-2 rounded-pill small fw-bold d-inline-flex align-items-center" style="font-size: 0.75rem;">
+                                            @if (isInProgress)
+                                            {
+                                                <span class="pulse-dot-washing me-2"></span>
+                                                <span>Đang thực hiện</span>
+                                            }
+                                            else if (isCompleted)
+                                            {
+                                                <i class="fas fa-check-circle me-1.5 text-success"></i><span>Đã hoàn thành</span>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-hourglass-half me-1.5 text-warning"></i><span>Đang chờ LPR quét</span>
+                                            }
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Stepper Progress Bar (Visual representation) -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-sm-3 col-6">
+                                        <div class="p-3 rounded-3 text-center border @(isInProgress || isCompleted ? "border-success bg-success bg-opacity-5" : "border-light bg-light")">
+                                            <i class="fas fa-camera mb-1.5 text-success"></i>
+                                            <div class="small fw-bold text-navy" style="font-size: 0.75rem;">1. QUÉT LPR</div>
+                                            <small class="text-success small fw-medium" style="font-size: 0.65rem;">Hoàn tất</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-6">
+                                        <div class="p-3 rounded-3 text-center border @(isInProgress ? "border-primary bg-primary bg-opacity-5" : isCompleted ? "border-success bg-success bg-opacity-5" : "border-light bg-light")">
+                                            <i class="fas fa-shower mb-1.5 @(isInProgress ? "text-primary fa-spin" : isCompleted ? "text-success" : "text-muted")"></i>
+                                            <div class="small fw-bold text-navy" style="font-size: 0.75rem;">2. PHUN RỬA VỎ</div>
+                                            <small class="@(isInProgress ? "text-primary fw-bold" : isCompleted ? "text-success fw-medium" : "text-muted")" style="font-size: 0.65rem;">
+                                                @(isInProgress ? "Đang xử lý" : isCompleted ? "Hoàn tất" : "Chờ hàng đợi")
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-6">
+                                        <div class="p-3 rounded-3 text-center border @(isCompleted ? "border-success bg-success bg-opacity-5" : "border-light bg-light")">
+                                            <i class="fas fa-wind mb-1.5 text-muted"></i>
+                                            <div class="small fw-bold text-navy" style="font-size: 0.75rem;">3. SẤY KHÔ KHÍ NÉN</div>
+                                            <small class="text-muted small" style="font-size: 0.65rem;">Chờ hàng đợi</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-6">
+                                        <div class="p-3 rounded-3 text-center border @(isCompleted ? "border-success bg-success bg-opacity-5" : "border-light bg-light")">
+                                            <i class="fas fa-check-double mb-1.5 text-muted"></i>
+                                            <div class="small fw-bold text-navy" style="font-size: 0.75rem;">4. CHECK-OUT</div>
+                                            <small class="text-muted small" style="font-size: 0.65rem;">Chờ hoàn thành</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stepper metadata row -->
+                                <div class="bg-light p-3.5 rounded-4 row g-3 text-navy" style="font-size: 0.8rem;">
+                                    <div class="col-sm-4 border-end border-light">
+                                        <span class="text-muted d-block small fw-bold mb-0.5">DỊCH VỤ ĐĂNG KÝ</span>
+                                        <strong class="fs-7 text-navy">@booking.ServiceName</strong>
+                                    </div>
+                                    <div class="col-sm-4 border-end border-light ps-sm-4">
+                                        <span class="text-muted d-block small fw-bold mb-0.5">KHUNG GIỜ HẸN</span>
+                                        <strong class="fs-7 text-navy"><i class="far fa-clock me-1.5 text-primary-blue"></i>@booking.TimeSlot</strong>
+                                    </div>
+                                    <div class="col-sm-4 ps-sm-4">
+                                        <span class="text-muted d-block small fw-bold mb-0.5">CHI PHÍ TRỌN GÓI</span>
+                                        <strong class="fs-7 text-primary-blue">@booking.Price.ToString("N0")₫</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

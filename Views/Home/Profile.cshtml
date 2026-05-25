@@ -1,0 +1,178 @@
+@using Microsoft.AspNetCore.Http
+@{
+<link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+    ViewData["Title"] = "Quản lý hồ sơ và Phương tiện";
+    var displayName = Context.Session.GetString("UserDisplayName") ?? "Khách Hàng Demo";
+    var userPhone = Context.Session.GetString("UserPhone") ?? "0901234567";
+    var userPoints = Context.Session.GetString("UserPoints") ?? "350";
+    var userTier = Context.Session.GetString("UserTier") ?? "Platinum Member";
+
+    // Load registered vehicles list
+    var vehiclesJson = Context.Session.GetString("UserVehicles");
+    List<string> userVehicles = new List<string>();
+    if (!string.IsNullOrEmpty(vehiclesJson))
+    {
+        try
+        {
+            userVehicles = System.Text.Json.JsonSerializer.Deserialize<List<string>>(vehiclesJson) ?? new List<string>();
+        }
+        catch {}
+    }
+}
+
+<!-- Profile Section Header -->
+<section class="py-5 bg-light border-bottom">
+    <div class="container py-4 text-center animate-up">
+        <div class="hero-badge mb-3">MEMBER WORKSPACE</div>
+        <h1 class="fw-extrabold text-navy display-5 mb-2">Hồ Sơ & Phương Tiện</h1>
+        <p class="text-secondary small mx-auto" style="max-width: 500px;">
+            Quản lý thông tin tài khoản thành viên Smember và danh sách phương tiện tự động nhận diện camera AI LPR.
+        </p>
+    </div>
+</section>
+
+<!-- Profile Body -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="row g-4">
+            <!-- Left Column: User Brief Info & Tier card -->
+            <div class="col-lg-3 mb-4 animate-up profile-sidebar">
+                <div class="app-card border-0 shadow-sm p-4 bg-white mb-4">
+                    <h5 class="fw-bold text-navy mb-4.5 pb-2 border-bottom"><i class="fas fa-id-card text-primary-blue me-2"></i>Thành viên Smember</h5>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200" alt="Avatar" class="rounded-circle border me-3" style="width: 60px; height: 60px; object-fit: cover; border-color: var(--primary-blue) !important;" />
+                        <div>
+                            <h5 class="fw-extrabold text-navy mb-1">@displayName</h5>
+                            <span class="badge bg-primary-blue text-white rounded-pill px-3 py-1 fw-bold mb-1" style="font-size: 0.65rem; text-transform: uppercase;">
+                                @userTier
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Points Wallet details -->
+                    <div class="p-3.5 bg-light rounded-4 mb-4 row g-3 text-navy" style="font-size: 0.82rem;">
+                        <div class="col-6 border-end border-light">
+                            <small class="text-muted d-block fw-bold mb-0.5">ĐIỂM TÍCH LŨY</small>
+                            <strong class="text-primary-blue fs-5">@userPoints PTS</strong>
+                        </div>
+                        <div class="col-6 ps-4">
+                            <small class="text-muted d-block fw-bold mb-0.5">SỐ ĐIỆN THOẠI</small>
+                            <strong class="fs-6 text-navy">@userPhone</strong>
+                        </div>
+                    </div>
+
+                    <!-- Member Card Visual preview -->
+                    <div class="p-3 bg-navy-footer rounded-4 text-white text-start shadow-sm border border-light border-opacity-5">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <small class="text-primary-blue fw-extrabold small text-uppercase" style="font-size: 0.62rem; letter-spacing: 1px;">AutoWash Pro VIP</small>
+                                <h6 class="fw-bold mb-0 text-white" style="font-size: 0.95rem; margin-top: 2px;">@displayName</h6>
+                            </div>
+                            <i class="fas fa-crown text-warning fa-lg"></i>
+                        </div>
+                        <div class="progress mb-2 bg-white bg-opacity-10" style="height: 4px;">
+                            <div class="progress-bar bg-primary-blue" role="progressbar" style="width: 85%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between" style="font-size: 0.6rem; color: #94a3b8;">
+                            <span>Next Tier: Diamond</span>
+                            <span>85% completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Vehicle Whitelist manager & forms -->
+            <div id="my-car" class="col-lg-9 animate-up profile-content" style="animation-delay: 0.15s;">
+                <!-- Registered vehicles roster -->
+                <div class="app-card border-0 shadow-sm p-4 bg-white mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                        <h5 class="fw-bold text-navy mb-0"><i class="fas fa-motorcycle text-primary-blue me-2"></i>Phương tiện đăng ký (@userVehicles.Count)</h5>
+                        <button class="btn btn-outline-primary btn-sm px-3 rounded-pill fw-bold" data-bs-toggle="collapse" data-bs-target="#addCarForm" style="font-size: 0.78rem;">
+                            <i class="fas fa-plus me-1"></i>Đăng ký xe
+                        </button>
+                    </div>
+
+                    <!-- Add vehicle collapse form -->
+                    <div class="collapse mb-4" id="addCarForm">
+                        <div class="bg-light p-3.5 rounded-4">
+                            <h6 class="fw-bold text-navy mb-3">ĐĂNG KÝ PHƯƠNG TIỆN MỚI</h6>
+                            <form asp-controller="Home" asp-action="AddVehicle" method="post">
+                                <div class="row g-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label small fw-bold text-navy">BIỂN SỐ XE</label>
+                                        <input type="text" class="form-control bg-white border border-light py-2 rounded-3 text-navy" placeholder="Ví dụ: 51G-888.88" name="newPlate" required />
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label small fw-bold text-navy">DÒNG PHƯƠNG TIỆN</label>
+                                        <select class="form-select bg-white border border-light py-2 rounded-3 text-navy" name="newType">
+                                            <option value="Honda Vision">Honda Vision (Xe ga)</option>
+                                            <option value="SH Mode">SH Mode (Xe ga)</option>
+                                            <option value="Honda Wave">Honda Wave (Xe số)</option>
+                                            <option value="Exciter 150">Exciter 150 (Tay côn)</option>
+                                            <option value="Kawasaki Z1000">Kawasaki Z1000 (PKL)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm px-4 py-2 mt-3 rounded-pill fw-bold shadow-none" style="font-size: 0.8rem;">
+                                    LƯU PHƯƠNG TIỆN <i class="fas fa-save ms-1"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    @if (userVehicles.Count == 0)
+                    {
+                        <div class="text-center py-4 text-muted small">
+                            <i class="fas fa-car-side fa-2x mb-2 opacity-30"></i>
+                            <div>Không có xe nào được đăng ký.</div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="list-group list-group-flush rounded-3 overflow-hidden">
+                            @foreach (var veh in userVehicles)
+                            {
+                                var parts = veh.Split('(');
+                                var plate = parts[0].Trim();
+                                var type = parts.Length > 1 ? parts[1].Replace(")", "").Trim() : "Xe máy";
+
+                                <div class="list-group-item d-flex align-items-center justify-content-between py-3 border-light">
+                                    <div class="d-flex align-items-center">
+                                        <div class="p-2 bg-primary-light rounded-3 me-3 text-primary-blue d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                            <i class="fas fa-motorcycle"></i>
+                                        </div>
+                                        <div>
+                                            <strong class="text-navy small d-block">@plate</strong>
+                                            <small class="text-secondary" style="font-size: 0.72rem;">@type</small>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2.5 py-1 fw-bold" style="font-size: 0.68rem;">
+                                        Đã xác thực LPR
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Account settings placeholder card -->
+                <div id="settings" class="app-card border-0 shadow-sm p-4 bg-white">
+                    <h5 class="fw-bold text-navy mb-4.5 pb-2 border-bottom"><i class="fas fa-cog text-primary-blue me-2"></i>Cấu hình tài khoản</h5>
+                    
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="lprNotify" checked style="cursor: pointer; accent-color: var(--primary-blue);" />
+                        <label class="form-check-label small fw-bold text-navy" for="lprNotify" style="cursor: pointer;">Tự động thông báo SMS khi nhận diện LPR thành công</label>
+                        <small class="text-muted d-block" style="font-size: 0.7rem;">Hệ thống camera AI LPR tại tiệm sẽ tự động gửi tin nhắn đẩy SMS thông báo tiến độ khi xế yêu vừa lăn bánh vào vạch quét.</small>
+                    </div>
+
+                    <div class="form-check form-switch mb-1">
+                        <input class="form-check-input" type="checkbox" id="marketingNotify" style="cursor: pointer;" />
+                        <label class="form-check-label small fw-bold text-navy" for="marketingNotify" style="cursor: pointer;">Nhận thông báo ưu đãi và chiến dịch thăng hạng VIP</label>
+                        <small class="text-muted d-block" style="font-size: 0.7rem;">Đăng ký nhận các bản tin ưu đãi đổi voucher giảm giá và thông tin thăng hạng Smember sớm nhất.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
